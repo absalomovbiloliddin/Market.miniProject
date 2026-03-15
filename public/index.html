@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bozor Web</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> ni o‘chirib qo‘ying -->
+    <script src="/js/chart.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <button id="nav-home">Bosh sahifa</button>
+        <button id="nav-products">Mahsulotlar</button>
+        <button id="nav-cart">Savatcha</button>
+        <button id="nav-orders" style="display: none">Buyurtmalarim</button>
+        <button id="nav-admin" class="hidden">Admin</button>
+        <button id="nav-logout" class="hidden" onclick="logout()">
+          Chiqish
+        </button>
+        <button id="nav-theme" onclick="toggleTheme()">🌙</button>
+        <button id="nav-login" class="hidden">
+          Kirish / ro'yxatdan o'tish
+        </button>
+        <span id="user-info"></span>
+      </nav>
+      <div id="search-bar" class="hidden">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Mahsulot nomini qidiring..."
+        />
+        <input
+          type="number"
+          id="price-min"
+          placeholder="Min narx"
+          min="0"
+          style="width: 80px"
+        />
+        <input
+          type="number"
+          id="price-max"
+          placeholder="Max narx"
+          min="0"
+          style="width: 80px"
+        />
+        <select id="category-filter" style="width: 140px">
+          <option value="">Barcha kategoriyalar</option>
+        </select>
+        <button id="search-btn">Filtr</button>
+      </div>
+    </header>
+
+    <main id="main"></main>
+
+    <button id="quick-login" class="primary floating">Kirish</button>
+    <button id="quick-logout" class="primary floating hidden">Chiqish</button>
+
+    <footer>
+      <p class="hidden">Onlayn do'kon demo</p>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

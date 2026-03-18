@@ -25,12 +25,12 @@ router.get("/stats", async (req, res) => {
     stats.totalOrders = parseInt(totals.total_orders || 0);
 
     // Daily revenue last 7 days
-    stats.dailyRevenue = await db("orders")
+stats.dailyRevenue = await db("orders")
       .select(
-        db.raw("DATE(created_at) as date"),
+        db.raw("date(created_at) as date"),
         db.raw("SUM(total_price) as revenue")
       )
-      .whereRaw("DATE(created_at) >= DATE('now', '-7 days')")
+      .whereRaw("date(created_at) >= date('now', '-7 days')")
       .groupBy("date")
       .orderBy("date")
       .orderBy("revenue", "desc");
